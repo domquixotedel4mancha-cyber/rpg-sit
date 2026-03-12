@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<style>
+
+body{
+background:#1b1b1b;
+color:white;
+font-family:Arial;
+padding:30px;
+}
+
+.container{
+display:flex;
+gap:60px;
+}
+
+/* ATRIBUTOS */
+
+.atributos{
+width:220px;
+}
+
+.atributos input{
+width:60px;
+}
+
+/* CORES */
+
+.vigor{color:lime}
+.agilidade{color:cyan}
+.intelecto{color:pink}
+.vontade{color:red}
+.eter{color:violet}
+.presenca{color:yellow}
+
+/* DADOS */
+
+.dados{
+text-align:center;
+}
+
+button{
+padding:10px;
+margin:5px;
+cursor:pointer;
+}
+
+/* RESULTADO */
+
+.resultado{
+font-size:40px;
+margin-top:20px;
+}
+
+/* HISTORICO */
+
+.historico{
+width:250px;
+background:#111;
+padding:10px;
+height:300px;
+overflow:auto;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1> Teste </h1>
+
+<div class="container">
+
+<!-- ATRIBUTOS -->
+
+<div class="atributos">
+
+<h2>Atributos</h2>
+
+<div class="vigor">VIGOR <input id="vigor" type="number" value="0"></div>
+<div class="agilidade">AGILIDADE <input id="agilidade" type="number" value="0"></div>
+<div class="intelecto">INTELECTO <input id="intelecto" type="number" value="0"></div>
+<div class="vontade">VONTADE <input id="vontade" type="number" value="0"></div>
+<div class="eter">ÉTER <input id="eter" type="number" value="0"></div>
+<div class="presenca">PRESENÇA <input id="presenca" type="number" value="0"></div>
+
+<br>
+
+CA  
+<input id="ca" type="number" value="10">
+
+</div>
+
+<!-- DADOS -->
+
+<div class="dados">
+
+<h2>Rolagem</h2>
+
+Tipo de dado
+
+<select id="tipoDado">
+
+<option value="4">D4</option>
+<option value="6">D6</option>
+<option value="8">D8</option>
+<option value="10">D10</option>
+<option value="12">D12</option>
+<option value="20" selected>D20</option>
+
+</select>
+
+<br><br>
+
+Quantidade
+
+<input id="quantidade" type="number" value="1">
+
+<br><br>
+
+Atributo
+
+<select id="atributo">
+
+<option value="0">Nenhum</option>
+<option value="vigor">Vigor</option>
+<option value="agilidade">Agilidade</option>
+<option value="intelecto">Intelecto</option>
+<option value="vontade">Vontade</option>
+<option value="eter">Éter</option>
+<option value="presenca">Presença</option>
+
+</select>
+
+<br><br>
+
+<button onclick="rolar()">Rolar</button>
+
+<div class="resultado" id="resultado">?</div>
+
+</div>
+
+<!-- HISTORICO -->
+
+<div>
+
+<h2>Histórico</h2>
+
+<div class="historico" id="historico"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function rolar(){
+
+let tipo = parseInt(document.getElementById("tipoDado").value)
+let qtd = parseInt(document.getElementById("quantidade").value)
+let atributo = document.getElementById("atributo").value
+
+let modificador = 0
+
+if(atributo != "0"){
+
+modificador = parseInt(document.getElementById(atributo).value)
+
+}
+
+let total = 0
+let rolagens = ""
+
+for(let i=0;i<qtd;i++){
+
+let dado = Math.floor(Math.random()*tipo)+1
+
+total += dado
+
+rolagens += dado + " "
+
+}
+
+total += modificador
+
+let texto = rolagens + "+ " + modificador + " = " + total
+
+document.getElementById("resultado").innerText = texto
+
+let historico = document.getElementById("historico")
+
+historico.innerHTML = texto + "<br>" + historico.innerHTML
+
+}
+
+</script>
+
+</body>
+
+</html>
